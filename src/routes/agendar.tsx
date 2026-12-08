@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { CalendarClock, CheckCircle2, Loader2 } from "lucide-react";
+import { motion, Variants } from "framer-motion";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { submitAppointment } from "@/lib/leads.functions";
@@ -32,6 +33,21 @@ export const Route = createFileRoute("/agendar")({
 
 const inputClass =
   "w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-cyan focus:outline-none";
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
 
 function AgendarPage() {
   const submit = useServerFn(submitAppointment);
@@ -77,13 +93,16 @@ function AgendarPage() {
       <SiteHeader />
 
       <main className="mx-auto max-w-5xl px-5 py-14 md:py-20">
-        <h1 className="text-3xl font-extrabold md:text-5xl">
-          Agende una sesión con <span className="brand-gradient-text">el equipo</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Treinta minutos para entender su caso, aclarar dudas técnicas y definir siguientes pasos.
-          Sin costo y sin compromiso.
-        </p>
+
+        <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+          <motion.h1 variants={fadeUp} className="text-3xl font-extrabold md:text-5xl">
+            Agende una sesión con <span className="brand-gradient-text">el equipo</span>
+          </motion.h1>
+          <motion.p variants={fadeUp} className="mt-4 max-w-2xl text-muted-foreground">
+            Treinta minutos para entender su caso, aclarar dudas técnicas y definir siguientes pasos.
+            Sin costo y sin compromiso.
+          </motion.p>
+        </motion.div>
 
         {done ? (
           <div className="bento mt-10 p-8 text-center">
@@ -95,7 +114,13 @@ function AgendarPage() {
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="bento mt-10 space-y-6 p-6 md:p-8">
+          <motion.form
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            onSubmit={handleSubmit}
+            className="bento mt-10 space-y-6 p-6 md:p-8"
+          >
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="text-sm font-medium">Nombre completo *</span>
@@ -224,7 +249,7 @@ function AgendarPage() {
                 Confirmamos por correo dentro del siguiente día hábil.
               </p>
             </div>
-          </form>
+          </motion.form>
         )}
       </main>
 

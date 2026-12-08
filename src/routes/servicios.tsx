@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BrainCircuit, Code2, Database, Plug, ShieldCheck, Smartphone } from "lucide-react";
+import { motion, Variants } from "framer-motion";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
@@ -64,23 +65,47 @@ const SERVICES = [
   },
 ];
 
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
 function ServiciosPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
 
       <main className="mx-auto max-w-7xl px-5 py-16 md:py-24">
-        <h1 className="max-w-3xl text-4xl font-extrabold md:text-5xl">
-          Capacidades de <span className="brand-gradient-text">Cerebiia</span>
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          Trabajamos por resultados de negocio: menos trabajo manual, procesos trazables y
-          decisiones con datos. Estas son las líneas con las que llegamos a cada proyecto.
-        </p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+          <motion.h1 variants={fadeUp} className="max-w-3xl text-4xl font-extrabold md:text-5xl">
+            Capacidades de <span className="brand-gradient-text">Cerebiia</span>
+          </motion.h1>
+          <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-lg text-muted-foreground">
+            Trabajamos por resultados de negocio: menos trabajo manual, procesos trazables y
+            decisiones con datos. Estas son las líneas con las que llegamos a cada proyecto.
+          </motion.p>
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="mt-12 grid gap-4 md:grid-cols-3"
+        >
           {SERVICES.map((service) => (
-            <article key={service.title} className="bento flex flex-col p-6">
+            <motion.article variants={fadeUp} key={service.title} className="bento flex flex-col p-6"> 
+            
               <service.icon className="size-7 text-brand-cyan" aria-hidden />
               <h2 className="mt-4 text-xl font-semibold">{service.title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{service.text}</p>
@@ -92,11 +117,17 @@ function ServiciosPage() {
                   </li>
                 ))}
               </ul>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="bento mt-12 flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={fadeUp}
+          className="bento mt-12 flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between"
+          >
           <div>
             <h2 className="text-2xl font-bold">¿No sabe por dónde empezar?</h2>
             <p className="mt-2 text-muted-foreground">
@@ -109,7 +140,7 @@ function ServiciosPage() {
           >
             Ir al cotizador <ArrowRight className="size-4" aria-hidden />
           </Link>
-        </div>
+        </motion.div>
       </main>
 
       <SiteFooter />

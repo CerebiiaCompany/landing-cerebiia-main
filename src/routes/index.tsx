@@ -116,8 +116,6 @@ function Index() {
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="aurora opacity-70" aria-hidden />
-          <div className="grid-lines absolute inset-0 opacity-40" aria-hidden />
-          
           <motion.div 
             className="relative mx-auto max-w-7xl px-5 py-20 md:py-28"
             initial="hidden"
@@ -300,7 +298,7 @@ function Index() {
                   </Link>
                   <a
                     href="mailto:contacto@cerebiia.com"
-                    className="btn-solid inline-flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 text-sm font-semibold text-foreground hover:bg-secondary"
+                    className="btn-solid inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
                   >
                     Escribirnos
                   </a>

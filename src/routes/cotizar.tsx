@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, CheckCircle2, Copy, Download, Loader2 } from "lucide-react";
+import { motion, Variants } from "framer-motion";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { submitQuote } from "@/lib/leads.functions";
@@ -74,6 +75,21 @@ function Chip({
     </button>
   );
 }
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const staggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
 
 function CotizarPage() {
   const submit = useServerFn(submitQuote);
@@ -153,13 +169,15 @@ function CotizarPage() {
       <SiteHeader />
 
       <main className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-        <h1 className="text-3xl font-extrabold md:text-5xl">
-          Cotice su proyecto <span className="brand-gradient-text">paso a paso</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Cada respuesta ajusta la estimación en tiempo real. Al final puede descargar la guía de su
-          proyecto y enviarnos la solicitud.
-        </p>
+        <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+          <motion.h1 variants={fadeUp} className="text-3xl font-extrabold md:text-5xl">
+            Cotice su proyecto <span className="brand-gradient-text">paso a paso</span>
+          </motion.h1>
+          <motion.p variants={fadeUp} className="mt-4 max-w-2xl text-muted-foreground">
+            Cada respuesta ajusta la estimación en tiempo real. Al final puede descargar la guía de su
+            proyecto y enviarnos la solicitud.
+          </motion.p>
+        </motion.div>
 
         {done ? (
           <div className="bento mt-10 p-8 text-center">
@@ -188,7 +206,12 @@ function CotizarPage() {
             </div>
           </div>
         ) : (
-          <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]"
+            >
             <section className="bento p-6 md:p-8">
               <ol className="flex flex-wrap gap-2 text-xs">
                 {STEPS.map((label, index) => (
@@ -443,7 +466,7 @@ function CotizarPage() {
                 descubrimiento.
               </p>
             </aside>
-          </div>
+          </motion.div>
         )}
       </main>
 
