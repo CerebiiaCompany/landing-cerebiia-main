@@ -7,8 +7,8 @@ function isOpaqueKey(value: string) {
 
 /** Cliente público del servidor: usa la llave publicable, respeta RLS. */
 export function createPublicServerClient(): SupabaseClient<Database> {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const url = process.env["SUPABASE_URL"] || import.meta.env.VITE_SUPABASE_URL;
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) {
     throw new Error("Faltan variables de entorno de Lovable Cloud.");
   }
