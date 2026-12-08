@@ -298,7 +298,7 @@ function Index() {
                   </Link>
                   <a
                     href="mailto:contacto@cerebiia.com"
-                    className="btn-solid inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+                    className="btn-solid inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground"
                   >
                     Escribirnos
                   </a>
